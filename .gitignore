@@ -1,0 +1,12 @@
+node_modules/
+target/
+.env
+*.log
+uploads/
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+application-local.properties
