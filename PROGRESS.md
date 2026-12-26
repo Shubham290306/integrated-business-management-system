@@ -19,6 +19,10 @@ Task 2: wireframes, ER diagrams, SQL and React/Spring Boot project scaffolding a
 - Task 1 document completed
 - Task 2 design done: navigation, 22 wireframes, 3 ER diagrams, database/schema.sql and dummy_data.sql (docs/ has the Task 2 Word file)
 - Task 2 project setup done: Vite React app installed in frontend/; Spring Boot Maven project (Java 17, Jar) generated in backend/ with Spring Web, Spring Data JPA, MySQL Driver and Validation
+- Task 3 backend implementation in progress: recruitment job, candidate, resume, application, interview and dashboard APIs are implemented
+- Task 3 frontend implemented: React dashboard, jobs, candidates, resume handling and interviews are connected to Spring Boot APIs
+- Spring Boot DevTools added for automatic backend restart in development
+- Task 3 Word submission evidence template created in docs/Task_3_Recruitment_Submission_Evidence.docx with screenshot placeholders and final page-placement chart
 
 ## Next steps
 - Task 2: run the SQL in MySQL, create React and Spring Boot projects, connect MySQL, push to GitHub, take screenshots
