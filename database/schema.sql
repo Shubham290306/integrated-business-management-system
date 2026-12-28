@@ -250,3 +250,52 @@ ORDER BY TABLE_NAME;
 
 -- ===== Screenshot 6.5: constraint check (this one SHOULD show an error) =====
 INSERT INTO documents (file_name, storage_path) VALUES ('test.pdf', 'uploads/test.pdf');
+
+SELECT * FROM candidate_skills;
+
+SELECT * FROM candidates;
+
+SELECT * FROM clients;
+
+SELECT * FROM credit_card_applications;
+
+SELECT * FROM documents;
+
+SELECT * FROM followups;
+
+SELECT * FROM interviews;
+
+USE integrated_business_db;
+
+SELECT id, company_name, business_type, contact_person, contact_phone, contact_email, status
+FROM clients;
+
+SELECT 
+    l.id,
+    l.lead_name,
+    l.lead_source,
+    l.product_service,
+    l.status AS lead_status,
+    u.full_name AS assigned_executive,
+    c.company_name AS converted_client
+FROM leads l
+LEFT JOIN users u ON l.assigned_user_id = u.id
+LEFT JOIN clients c ON l.client_id = c.id;
+
+SELECT 
+    f.id,
+    l.lead_name,
+    f.followup_date,
+    f.next_followup_date,
+    f.status AS followup_status,
+    f.remarks
+FROM followups f
+JOIN leads l ON f.lead_id = l.id
+ORDER BY f.followup_date DESC;
+
+SELECT 
+    (SELECT COUNT(*) FROM clients) AS total_clients,
+    (SELECT COUNT(*) FROM leads) AS total_leads,
+    (SELECT COUNT(*) FROM leads WHERE status IN ('NEW', 'IN_PROGRESS')) AS active_leads,
+    (SELECT COUNT(*) FROM leads WHERE status = 'CONVERTED') AS converted_leads,
+    (SELECT COUNT(*) FROM followups WHERE status = 'SCHEDULED' AND followup_date < CURDATE()) AS pending_followups;

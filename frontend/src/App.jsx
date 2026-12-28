@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from './api'
+import { Clients, CrmDashboard, Followups, Leads } from './components/CrmModule'
 import './App.css'
 
 const emptyJob = {
@@ -26,33 +27,49 @@ function App() {
   const [page, setPage] = useState('dashboard')
   const [error, setError] = useState('')
 
-  const navigation = [
+  const recruitmentNav = [
     ['dashboard', 'Dashboard'],
     ['jobs', 'Jobs'],
     ['candidates', 'Candidates'],
     ['interviews', 'Interviews'],
   ]
 
+  const crmNav = [
+    ['crm-dashboard', 'CRM Dashboard'],
+    ['crm-clients', 'Clients'],
+    ['crm-leads', 'Leads'],
+    ['crm-followups', 'Follow-ups'],
+  ]
+
+  const allNav = [...recruitmentNav, ...crmNav]
+  const isCrm = page.startsWith('crm-')
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand">IBMS</div>
         <nav>
-          {navigation.map(([key, label]) => (
+          <span className="nav-label">Recruitment</span>
+          {recruitmentNav.map(([key, label]) => (
+            <button className={page === key ? 'active' : ''} key={key} onClick={() => setPage(key)}>
+              {label}
+            </button>
+          ))}
+          <span className="nav-label">Business / CRM</span>
+          {crmNav.map(([key, label]) => (
             <button className={page === key ? 'active' : ''} key={key} onClick={() => setPage(key)}>
               {label}
             </button>
           ))}
           <span className="nav-label">Other modules</span>
-          <button disabled>CRM <small>Later</small></button>
           <button disabled>Finance <small>Later</small></button>
         </nav>
       </aside>
       <main>
         <header className="topbar">
           <div>
-            <span className="eyebrow">Recruitment Management</span>
-            <h1>{navigation.find(([key]) => key === page)?.[1] || 'Recruitment'}</h1>
+            <span className="eyebrow">{isCrm ? 'Business / CRM Management' : 'Recruitment Management'}</span>
+            <h1>{allNav.find(([key]) => key === page)?.[1] || 'IBMS'}</h1>
           </div>
         </header>
         {error && <div className="alert error" onClick={() => setError('')}>{error}</div>}
@@ -60,6 +77,10 @@ function App() {
         {page === 'jobs' && <Jobs setError={setError} />}
         {page === 'candidates' && <Candidates setError={setError} />}
         {page === 'interviews' && <Interviews setError={setError} />}
+        {page === 'crm-dashboard' && <CrmDashboard setError={setError} />}
+        {page === 'crm-clients' && <Clients setError={setError} />}
+        {page === 'crm-leads' && <Leads setError={setError} />}
+        {page === 'crm-followups' && <Followups setError={setError} />}
       </main>
     </div>
   )

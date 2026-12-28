@@ -97,4 +97,69 @@ export const api = {
     }),
   },
   dashboard: () => request('/recruitment/dashboard'),
+  crm: {
+    dashboard: () => request('/crm/dashboard'),
+    executives: () => request('/crm/executives'),
+    clients: {
+      list: (params = '') => request(`/clients${params}`),
+      get: (id) => request(`/clients/${id}`),
+      leads: (id) => request(`/clients/${id}/leads`),
+      create: (data) => request('/clients', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      }),
+      update: (id, data) => request(`/clients/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      }),
+      updateStatus: (id, status) => request(`/clients/${id}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      }),
+      remove: (id) => request(`/clients/${id}`, { method: 'DELETE' }),
+    },
+    leads: {
+      list: (params = '') => request(`/leads${params}`),
+      get: (id) => request(`/leads/${id}`),
+      create: (data) => request('/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      }),
+      update: (id, data) => request(`/leads/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      }),
+      updateStatus: (id, status) => request(`/leads/${id}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      }),
+      assign: (id, assignedUserId) => request(`/leads/${id}/assign`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ assignedUserId }),
+      }),
+      convert: (id) => request(`/leads/${id}/convert`, { method: 'POST' }),
+      remove: (id) => request(`/leads/${id}`, { method: 'DELETE' }),
+    },
+    followups: {
+      list: (params = '') => request(`/followups${params}`),
+      schedule: (data) => request('/followups', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      }),
+      complete: (id, data) => request(`/followups/${id}/complete`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      }),
+      remove: (id) => request(`/followups/${id}`, { method: 'DELETE' }),
+    },
+  },
 }

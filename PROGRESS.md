@@ -22,7 +22,9 @@ Task 2: wireframes, ER diagrams, SQL and React/Spring Boot project scaffolding a
 - Task 3 backend implementation in progress: recruitment job, candidate, resume, application, interview and dashboard APIs are implemented
 - Task 3 frontend implemented: React dashboard, jobs, candidates, resume handling and interviews are connected to Spring Boot APIs
 - Spring Boot DevTools added for automatic backend restart in development
-- Task 3 Word submission evidence template created in docs/Task_3_Recruitment_Submission_Evidence.docx with screenshot placeholders and final page-placement chart
+- - Task 3 Word submission evidence template created in docs/Task_3_Recruitment_Submission_Evidence.docx with screenshot placeholders and final page-placement chart
+- Task 4 backend implemented: Client, Lead, Followup, User, Role entities, repositories, services, DTOs and REST controllers (/api/clients, /api/leads, /api/followups, /api/crm/dashboard, /api/crm/executives)
+- Task 4 frontend implemented: CRM Dashboard, Clients (list, register/edit, detail with related leads), Leads (list, add/edit, executive assignment, status & conversion to client, detail with follow-up history) and Follow-ups (Upcoming, Pending, Completed tabs, schedule & complete with next follow-up date)
 
 ## Next steps
 - Task 2: run the SQL in MySQL, create React and Spring Boot projects, connect MySQL, push to GitHub, take screenshots

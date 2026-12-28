@@ -34,10 +34,14 @@ tr:last-child td { border-bottom: 0; }
 .actions button, .resume-box a, .resume-box input { border: 1px solid #d7dde7; background: white; border-radius: 6px; padding: 6px 8px; color: #38445a; text-decoration: none; }
 .actions button.danger { color: #c0392b; }
 .status { border-radius: 20px; padding: 4px 8px; font-size: 11px; font-weight: 800; background: #edf1f7; color: #59667a; white-space: nowrap; }
-.status.open, .status.selected, .status.completed { background: #dcf4e7; color: #23865b; }
-.status.closed, .status.rejected { background: #fde3e1; color: #b44d45; }
-.status.pending, .status.on_hold, .status.scheduled { background: #fff1c9; color: #9a7420; }
-.status.applied { background: #ddeaff; color: #326eb3; }
+.status.open, .status.selected, .status.completed, .status.active, .status.converted, .status.upcoming { background: #dcf4e7; color: #23865b; }
+.status.closed, .status.rejected, .status.inactive, .status.lost { background: #fde3e1; color: #b44d45; }
+.status.pending, .status.on_hold, .status.scheduled, .status.in_progress { background: #fff1c9; color: #9a7420; }
+.status.applied, .status.new { background: #ddeaff; color: #326eb3; }
+.tab-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab-bar button { border: 1px solid #d7dde7; background: white; border-radius: 7px; padding: 7px 14px; color: #38445a; font-weight: 600; cursor: pointer; }
+.tab-bar button.active { background: #2f80ed; border-color: #2f80ed; color: white; }
+.actions button.primary-outline { border-color: #2f80ed; color: #2f80ed; font-weight: 600; }
 .alert.error { background: #fde9e7; border: 1px solid #efbbb5; color: #9f3329; border-radius: 8px; margin: 16px 32px 0; padding: 10px 12px; cursor: pointer; }
 .loading { margin: 32px; padding: 40px; text-align: center; color: #7b8798; }
 .modal-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(20, 28, 43, .45); display: grid; place-items: center; padding: 20px; }
