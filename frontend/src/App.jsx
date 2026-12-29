@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from './api'
 import { Clients, CrmDashboard, Followups, Leads } from './components/CrmModule'
+import { CreditCardApplications, FinanceDashboard, LoanApplications } from './components/FinanceModule'
 import './App.css'
 
 const emptyJob = {
@@ -41,8 +42,15 @@ function App() {
     ['crm-followups', 'Follow-ups'],
   ]
 
-  const allNav = [...recruitmentNav, ...crmNav]
+  const financeNav = [
+    ['finance-dashboard', 'Finance Dashboard'],
+    ['finance-cards', 'Credit Cards'],
+    ['finance-loans', 'Loans'],
+  ]
+
+  const allNav = [...recruitmentNav, ...crmNav, ...financeNav]
   const isCrm = page.startsWith('crm-')
+  const isFinance = page.startsWith('finance-')
 
   return (
     <div className="app-shell">
@@ -61,14 +69,20 @@ function App() {
               {label}
             </button>
           ))}
-          <span className="nav-label">Other modules</span>
-          <button disabled>Finance <small>Later</small></button>
+          <span className="nav-label">Financial Services</span>
+          {financeNav.map(([key, label]) => (
+            <button className={page === key ? 'active' : ''} key={key} onClick={() => setPage(key)}>
+              {label}
+            </button>
+          ))}
         </nav>
       </aside>
       <main>
         <header className="topbar">
           <div>
-            <span className="eyebrow">{isCrm ? 'Business / CRM Management' : 'Recruitment Management'}</span>
+            <span className="eyebrow">
+              {isFinance ? 'Financial Services Management' : isCrm ? 'Business / CRM Management' : 'Recruitment Management'}
+            </span>
             <h1>{allNav.find(([key]) => key === page)?.[1] || 'IBMS'}</h1>
           </div>
         </header>
@@ -81,6 +95,9 @@ function App() {
         {page === 'crm-clients' && <Clients setError={setError} />}
         {page === 'crm-leads' && <Leads setError={setError} />}
         {page === 'crm-followups' && <Followups setError={setError} />}
+        {page === 'finance-dashboard' && <FinanceDashboard setError={setError} />}
+        {page === 'finance-cards' && <CreditCardApplications setError={setError} />}
+        {page === 'finance-loans' && <LoanApplications setError={setError} />}
       </main>
     </div>
   )

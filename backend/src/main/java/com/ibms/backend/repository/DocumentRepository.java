@@ -12,4 +12,12 @@ public interface DocumentRepository extends JpaRepository<Document, Long> {
             Long candidateId, DocumentType documentType);
 
     List<Document> findByCandidateIdAndDocumentType(Long candidateId, DocumentType documentType);
+
+    List<Document> findByCreditCardApplicationIdOrderByUploadedAtDesc(Long creditCardApplicationId);
+
+    List<Document> findByLoanApplicationIdOrderByUploadedAtDesc(Long loanApplicationId);
+
+    long countByCreditCardApplicationId(Long creditCardApplicationId);
+
+    long countByLoanApplicationId(Long loanApplicationId);
 }

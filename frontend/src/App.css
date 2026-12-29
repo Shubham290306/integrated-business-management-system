@@ -67,6 +67,20 @@ tr:last-child td { border-bottom: 0; }
 .detail-grid strong { display: block; margin-top: 5px; }
 .resume-box { border: 1px solid #e4e8ef; border-radius: 8px; padding: 12px; display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .resume-box span { color: #8791a1; }
+.notice-banner { margin: 18px 24px 0; padding: 12px 16px; border-radius: 8px; background: #eef6ff; border: 1px solid #cfe2ff; color: #1b4f72; font-size: 13px; font-weight: 500; }
+.lifecycle-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.lifecycle-step { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #f1f4f9; color: #64748b; border: 1px solid #e2e8f0; }
+.lifecycle-step.current { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+.doc-upload-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+.doc-upload-bar select, .doc-upload-bar input[type="file"] { font-size: 13px; }
+.btn-link { color: #2563eb; font-size: 12px; font-weight: 600; text-decoration: underline; padding: 4px 6px; }
+.status.documents_pending { background: #fef3c7; color: #92400e; }
+.status.submitted, .status.application_submitted { background: #e0f2fe; color: #075985; }
+.status.under_process { background: #ede9fe; color: #5b21b6; }
+.status.approved, .status.verified { background: #dcfce7; color: #166534; }
+.status.rejected { background: #fee2e2; color: #991b1b; }
+.status.closed { background: #e2e8f0; color: #334155; }
+.status.new_enquiry, .status.received { background: #dbeafe; color: #1e40af; }
 
 @media (max-width: 900px) {
   .app-shell { grid-template-columns: 1fr; }

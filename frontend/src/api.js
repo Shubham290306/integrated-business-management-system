@@ -162,4 +162,74 @@ export const api = {
       remove: (id) => request(`/followups/${id}`, { method: 'DELETE' }),
     },
   },
+  finance: {
+    dashboard: () => request('/finance/dashboard'),
+    creditCards: {
+      list: (params = '') => request(`/credit-cards${params}`),
+      get: (id) => request(`/credit-cards/${id}`),
+      create: (data) => request('/credit-cards', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      }),
+      update: (id, data) => request(`/credit-cards/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      }),
+      updateStatus: (id, status) => request(`/credit-cards/${id}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      }),
+      remove: (id) => request(`/credit-cards/${id}`, { method: 'DELETE' }),
+      documents: (id) => request(`/credit-cards/${id}/documents`),
+      uploadDocument: (id, documentType, file) => {
+        const form = new FormData()
+        form.append('file', file)
+        return request(`/credit-cards/${id}/documents?documentType=${encodeURIComponent(documentType)}`, {
+          method: 'POST',
+          body: form,
+        })
+      },
+    },
+    loans: {
+      list: (params = '') => request(`/loans${params}`),
+      get: (id) => request(`/loans/${id}`),
+      create: (data) => request('/loans', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      }),
+      update: (id, data) => request(`/loans/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      }),
+      updateStatus: (id, status) => request(`/loans/${id}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      }),
+      remove: (id) => request(`/loans/${id}`, { method: 'DELETE' }),
+      documents: (id) => request(`/loans/${id}/documents`),
+      uploadDocument: (id, documentType, file) => {
+        const form = new FormData()
+        form.append('file', file)
+        return request(`/loans/${id}/documents?documentType=${encodeURIComponent(documentType)}`, {
+          method: 'POST',
+          body: form,
+        })
+      },
+    },
+    documents: {
+      downloadUrl: (docId) => `${API_BASE}/finance/documents/${docId}/download`,
+      updateVerification: (docId, verificationStatus) => request(`/finance/documents/${docId}/verification`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ verificationStatus }),
+      }),
+      remove: (docId) => request(`/finance/documents/${docId}`, { method: 'DELETE' }),
+    },
+  },
 }
